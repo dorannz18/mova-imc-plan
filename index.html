@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mova 1000 — Integrated Marketing Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#0c1a0c;--dark2:#152015;--green:#2a6e35;--gmid:#3d8b4a;--glight:#5caf6a;--mint:#a8d8a8;--cream:#f5f2e8;--white:#ffffff;--gold:#c9973a;--goldl:#e8b84b;--red:#c0392b;--char:#243024;--muted:#6b806b;--lgray:#e4ede4;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--dark2);}::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px;}
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--glight),var(--gold));z-index:1000;width:0%;transition:width .1s linear;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:54px;background:rgba(12,26,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(92,175,106,.12);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--glight);letter-spacing:.15em;text-transform:uppercase;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--glight);}
+section{min-height:100vh;padding:110px 6vw 80px;position:relative;}
+section.light{background:var(--cream);color:var(--char);}
+section.dark{background:var(--dark);color:var(--cream);}
+section.dark2{background:var(--dark2);color:var(--cream);}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--glight);margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem;}
+.eyebrow::before{content:'';display:block;width:22px;height:2px;background:var(--glight);flex-shrink:0;}
+section.light .eyebrow{color:var(--green);}
+section.light .eyebrow::before{background:var(--green);}
+h1,h2{font-family:'DM Serif Display',serif;line-height:1.05;}
+h1{font-size:clamp(3rem,8vw,7rem);}
+h2{font-size:clamp(1.7rem,3.5vw,2.8rem);margin-bottom:2rem;}
+.sub{font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--muted);font-weight:300;max-width:660px;line-height:1.7;margin-top:.4rem;}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}.rd4{transition-delay:.4s;}.rd5{transition-delay:.5s;}
+
+/* HERO */
+#hero{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:80px 6vw 60px;overflow:hidden;}
+.hbg{position:absolute;inset:0;pointer-events:none;}
+.hc{position:absolute;border-radius:50%;}
+.hc1{width:52vw;height:52vw;right:-10vw;top:-6vw;background:radial-gradient(circle,var(--green) 0%,transparent 70%);opacity:.15;}
+.hc2{width:28vw;height:28vw;right:8vw;bottom:2vw;background:radial-gradient(circle,var(--glight) 0%,transparent 70%);opacity:.09;}
+.hero-label{font-size:9.5px;letter-spacing:.28em;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:.8rem;}
+.hero-title{color:var(--white);font-size:clamp(2.8rem,6.5vw,5.8rem);line-height:1.02;margin-bottom:.5rem;}
+.hero-title em{font-style:normal;color:var(--glight);}
+.hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(1rem,2vw,1.4rem);color:var(--gold);margin-bottom:1.4rem;}
+.hero-divider{width:48px;height:2px;background:linear-gradient(90deg,var(--glight),transparent);margin-bottom:1.2rem;}
+.hero-meta{display:flex;gap:2.2rem;flex-wrap:wrap;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;}
+.hero-meta span{color:var(--glight);}
+.timing-box{padding:.95rem 1.35rem;border:1px solid rgba(92,175,106,.3);background:rgba(21,32,21,.65);border-radius:2px;max-width:760px;}
+.tb-label{font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--glight);margin-bottom:.4rem;}
+.tb-text{font-size:12px;color:rgba(245,242,232,.78);line-height:1.6;}
+.tb-text strong{color:rgba(168,216,168,.9);}
+.scroll-hint{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;animation:bounce 2s ease-in-out infinite;}
+.scroll-hint::after{content:'';width:1px;height:32px;background:linear-gradient(to bottom,var(--muted),transparent);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(5px);}}
+
+/* RATIONALE */
+.decisions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:2.5rem;border:1.5px solid var(--lgray);border-radius:2px;overflow:hidden;}
+.dc{background:var(--white);padding:1.8rem 1.6rem;position:relative;overflow:hidden;transition:transform .25s;}
+.dc:hover{transform:translateY(-3px);z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.dc-g::before{background:var(--green);}.dc-o::before{background:var(--gold);}.dc-m::before{background:var(--gmid);}
+.d-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.3rem;}
+.d-dim{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.d-cl{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.28rem;}
+.dc-g .d-cl{color:var(--green);}.dc-o .d-cl{color:var(--gold);}.dc-m .d-cl{color:var(--gmid);}
+.d-chose{font-family:'DM Serif Display',serif;font-size:1.12rem;color:var(--char);margin-bottom:.85rem;line-height:1.25;}
+.d-nl{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.18rem;}
+.d-not{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:.85rem;padding-bottom:.85rem;border-bottom:1px solid var(--lgray);}
+.d-wl{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--char);margin-bottom:.32rem;}
+.d-why{font-size:12px;color:var(--muted);line-height:1.65;}
+.src-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .2s;margin-top:.85rem;border:1px solid currentColor;background:transparent;}
+.dc-g .src-btn{color:var(--green);}.dc-o .src-btn{color:var(--gold);}.dc-m .src-btn{color:var(--gmid);}
+.src-btn:hover{transform:scale(1.04);}
+.src-x{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .35s ease;font-size:11.5px;color:var(--muted);line-height:1.6;border-left:2px solid var(--lgray);padding-left:0;margin-top:0;}
+.src-x.open{max-height:200px;padding:.65rem .75rem;margin-top:.65rem;}
+.src-x em{color:var(--char);font-style:italic;}
+
+/* PRODUCT TRUTH */
+.pt-hdr{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5px;margin-top:2.5rem;}
+.pt-ch{padding:.65rem 1rem;font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);}
+.pch-f{background:var(--green);}.pch-i{background:var(--gmid);}.pch-a{background:var(--gold);}
+.pt-body{display:flex;flex-direction:column;gap:1.5px;}
+.pt-r{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5px;}
+.pt-c{padding:.95rem 1rem;font-size:12px;line-height:1.6;position:relative;}
+.pt-c.f{background:var(--white);color:var(--char);padding-left:1.2rem;}
+.pt-c.f::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.pt-r:nth-child(1) .f::before,.pt-r:nth-child(3) .f::before{background:var(--green);}
+.pt-r:nth-child(2) .f::before,.pt-r:nth-child(5) .f::before{background:var(--gmid);}
+.pt-r:nth-child(4) .f::before{background:var(--gold);}
+.pt-c.i{background:#faf8f2;color:var(--muted);}
+.pt-c.a{background:var(--white);font-size:11px;font-weight:600;line-height:1.5;}
+.pt-r:nth-child(1) .a,.pt-r:nth-child(3) .a{color:var(--green);}
+.pt-r:nth-child(2) .a,.pt-r:nth-child(5) .a{color:var(--gmid);}
+.pt-r:nth-child(4) .a{color:var(--gold);}
+.pt-lim{margin-top:1.5px;padding:.8rem 1.2rem;background:rgba(192,57,43,.07);border:1px solid rgba(192,57,43,.22);border-radius:2px;display:flex;gap:1rem;align-items:flex-start;}
+.pt-ll{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);flex-shrink:0;padding-top:2px;}
+.pt-lt{font-size:12px;color:var(--red);line-height:1.6;opacity:.85;}
+
+/* MARKET */
+.stats-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem;}
+.sc{background:var(--white);border-top:3px solid transparent;padding:1.5rem 1.3rem;border-radius:2px;transition:transform .25s;}
+.sc:hover{transform:translateY(-4px);}
+.sc-g{border-top-color:var(--green);}.sc-m{border-top-color:var(--gmid);}
+.sc-o{border-top-color:var(--gold);}.sc-gl{border-top-color:var(--glight);}
+.sn{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3vw,2.8rem);font-weight:800;line-height:1;margin-bottom:.65rem;}
+.sc-g .sn{color:var(--green);}.sc-m .sn{color:var(--gmid);}
+.sc-o .sn{color:var(--gold);}.sc-gl .sn{color:var(--glight);}
+.sd{font-size:12px;color:var(--muted);line-height:1.55;}
+.inf-box{background:var(--dark);color:var(--cream);padding:2rem 2.5rem;border-radius:2px;margin-top:1.8rem;}
+.inf-box .eyebrow{color:var(--glight);}
+.inf-box .eyebrow::before{background:var(--glight);}
+.inf-body{font-size:13px;color:rgba(245,242,232,.8);line-height:1.75;max-width:900px;margin-top:.85rem;}
+.inf-body strong{color:var(--glight);font-weight:600;}
+
+/* COMPETITIVE */
+.ctable{width:100%;border-collapse:collapse;margin-top:2rem;font-size:13px;}
+.ctable th{background:var(--green);color:var(--white);font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:.8rem 1rem;text-align:left;}
+.ctable td{padding:.78rem 1rem;border-bottom:1px solid var(--lgray);color:var(--char);background:var(--white);}
+.ctable tr:hover td{background:#f8f5ed;}
+.ctable tr.mv td{background:#f0f8f1;font-weight:600;color:var(--green);}
+.ctable tr.mv:hover td{background:#e8f5ea;}
+.yes{color:var(--green);font-weight:700;}.no{color:var(--red);font-weight:700;}.warn{color:var(--gold);font-weight:600;}
+.cfn{font-size:11px;color:var(--muted);font-style:italic;margin-top:.8rem;padding:.65rem 1rem;border-left:2px solid var(--lgray);}
+.cwin{margin-top:1.6rem;background:var(--green);color:var(--white);padding:1.7rem 2.2rem;border-radius:2px;}
+.cwin .eyebrow{color:var(--mint);}.cwin .eyebrow::before{background:var(--mint);}
+.cwin p{font-size:13px;line-height:1.7;margin-top:.65rem;}
+
+/* AUDIENCE */
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2rem;background:rgba(92,175,106,.15);border-radius:2px;overflow:hidden;}
+.acard{background:var(--dark2);display:flex;flex-direction:column;transition:transform .25s;}
+.acard:hover{transform:scale(1.005);z-index:2;}
+.ahdr{padding:.9rem 1.3rem;}
+.ahdr.pri{background:var(--gold);}.ahdr.sec{background:var(--gmid);}.ahdr.exc{background:var(--red);}
+.atag{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);}
+.abody{padding:1.3rem;flex:1;}
+.aname{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--white);margin-bottom:.4rem;line-height:1.2;}
+.aprof{font-size:11px;color:var(--muted);margin-bottom:.85rem;line-height:1.5;}
+.atrl{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.28rem;}
+.atrig{font-size:12px;color:rgba(245,242,232,.8);line-height:1.6;margin-bottom:.85rem;}
+.aq{font-family:'DM Serif Display',serif;font-style:italic;font-size:.92rem;line-height:1.5;padding:.65rem .85rem;border-left:2px solid;margin-bottom:.75rem;}
+.aq.gq{color:var(--goldl);border-color:var(--gold);}.aq.mq{color:var(--mint);border-color:var(--gmid);}.aq.rq{color:#e57373;border-color:var(--red);}
+.aq cite{display:block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;opacity:.7;}
+.afit{padding:.8rem .85rem;border-radius:2px;font-size:11.5px;line-height:1.6;}
+.fs{background:rgba(201,151,58,.12);color:var(--goldl);}.fp{background:rgba(61,139,74,.12);color:var(--mint);}.fn{background:rgba(192,57,43,.1);color:#e57373;}
+
+/* POSITIONING */
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem;margin-top:2rem;align-items:start;}
+.ps{background:var(--dark);padding:1.7rem 2rem;border-radius:2px;margin-bottom:1.6rem;}
+.ps p{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;line-height:1.65;color:rgba(255,255,255,.85);}
+.tline{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(1.4rem,2.8vw,2rem);color:var(--char);line-height:1.1;margin-bottom:.3rem;}
+.talt{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:1.3rem;}
+.fpills{display:flex;flex-direction:column;gap:1.5px;border-radius:2px;overflow:hidden;}
+.fp{padding:1.2rem 1.4rem;}
+.fp-aw{background:var(--green);}.fp-co{background:var(--gmid);}.fp-re{background:var(--gold);}.fp-cv{background:var(--char);}
+.fst{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.3rem;}
+.fh{font-family:'DM Serif Display',serif;font-size:.97rem;color:var(--white);margin-bottom:.3rem;}
+.fb{font-size:11px;color:rgba(255,255,255,.7);line-height:1.55;}
+
+/* BUDGET */
+.bbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:1.8rem 0 2rem;gap:2px;}
+.bb1{background:var(--green);}.bb2{background:var(--gmid);}.bb3{background:var(--gold);}
+.bb4{background:var(--char);}.bb5{background:var(--muted);}.bb6{background:var(--glight);}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.bi{background:var(--white);border-radius:2px;padding:1.4rem;border-top:3px solid transparent;transition:transform .2s;}
+.bi:hover{transform:translateY(-3px);}
+.bi1{border-top-color:var(--green);}.bi2{border-top-color:var(--gmid);}.bi3{border-top-color:var(--gold);}
+.bi4{border-top-color:var(--char);}.bi5{border-top-color:var(--muted);}.bi6{border-top-color:var(--glight);}
+.bn{font-weight:600;font-size:13px;color:var(--char);margin-bottom:.2rem;}
+.ba{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,2.2vw,2rem);font-weight:800;line-height:1.1;margin-bottom:.2rem;}
+.bi1 .ba{color:var(--green);}.bi2 .ba{color:var(--gmid);}.bi3 .ba{color:var(--gold);}
+.bi4 .ba{color:var(--char);}.bi5 .ba{color:var(--muted);}.bi6 .ba{color:var(--glight);}
+.bp{font-size:10px;color:var(--muted);margin-bottom:.7rem;}
+.br{font-size:11.5px;color:var(--muted);line-height:1.6;}
+.btotal{text-align:right;margin-top:1.2rem;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--green);letter-spacing:.05em;}
+
+/* REGIONAL */
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:2rem;border:1px solid rgba(92,175,106,.18);border-radius:2px;overflow:hidden;}
+.rc{border-right:1px solid rgba(92,175,106,.12);}
+.rc:last-child{border-right:none;}
+.rhdr{padding:1rem 1rem .7rem;border-bottom:3px solid transparent;}
+.r-na .rhdr{border-bottom-color:var(--green);}.r-de .rhdr{border-bottom-color:var(--gmid);}
+.r-fr .rhdr{border-bottom-color:var(--gold);}.r-it .rhdr{border-bottom-color:var(--glight);}
+.r-es .rhdr{border-bottom-color:var(--muted);}
+.rflag{font-size:1.25rem;margin-bottom:.22rem;}
+.rname{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--white);}
+.rbdg{font-size:10px;color:var(--muted);margin-top:.06rem;}
+.rbody{padding:.85rem 1rem;}
+.rmsg{font-size:11px;font-style:italic;line-height:1.5;margin-bottom:.6rem;}
+.r-na .rmsg{color:var(--mint);}.r-de .rmsg{color:var(--mint);}
+.r-fr .rmsg{color:var(--goldl);}.r-it .rmsg{color:var(--glight);}.r-es .rmsg{color:var(--mint);}
+.rch{font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:.6rem;}
+.rnote{font-size:10px;color:rgba(245,242,232,.38);line-height:1.55;border-top:1px solid rgba(92,175,106,.1);padding-top:.6rem;}
+
+/* INFLUENCER */
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:2rem;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden;}
+.tc{background:var(--dark2);display:flex;flex-direction:column;}
+.thdr{padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:flex-end;}
+.t1h{background:var(--gold);}.t2h{background:var(--gmid);}.t3h{background:rgba(92,175,106,.35);}
+.tlbl{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.tamt{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--white);}
+.tbody{padding:1.3rem;flex:1;}
+.tcnt{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:.4rem;}
+.tsl{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .28rem;}
+.ttxt{font-size:12px;color:rgba(245,242,232,.75);line-height:1.6;}
+.tkpi{margin:1rem 1.3rem 1.3rem;padding:.7rem .9rem;border-radius:2px;font-size:11px;line-height:1.5;font-weight:500;}
+.k1{background:rgba(201,151,58,.15);color:var(--goldl);}
+.k2{background:rgba(61,139,74,.15);color:var(--glight);}
+.k3{background:rgba(92,175,106,.1);color:var(--mint);}
+
+/* TIMELINE */
+.tlphase{display:grid;grid-template-columns:2.1fr 3.2fr 2.4fr 1.44fr;gap:0;margin-top:2rem;border-radius:2px 2px 0 0;overflow:hidden;}
+.tph{padding:1.05rem 1.2rem;}
+.tp0{background:var(--char);}.tp1{background:var(--green);}.tp2{background:var(--gmid);}.tp3{background:var(--gold);}
+.tplbl{font-size:7.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.16rem;}
+.tpname{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--white);}
+.tpmo{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:.12rem;}
+.tpbdg{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:800;color:rgba(255,255,255,.72);margin-top:.28rem;}
+.tlbody{border-radius:0 0 2px 2px;overflow:hidden;}
+.tlrow{display:grid;grid-template-columns:5.2rem 1fr;align-items:stretch;border-bottom:1px solid var(--lgray);}
+.tlrow:last-child{border-bottom:none;}
+.e{background:var(--white);}.o{background:#faf8f2;}.dg{background:#eef8ef;}
+.twk{padding:.8rem .95rem;font-family:'Syne',sans-serif;font-size:9px;font-weight:800;letter-spacing:.06em;display:flex;align-items:center;border-right:3px solid transparent;}
+.tlrow[data-p="0"] .twk{border-right-color:var(--char);color:var(--char);}
+.tlrow[data-p="1"] .twk{border-right-color:var(--green);color:var(--green);}
+.tlrow[data-p="2"] .twk{border-right-color:var(--gmid);color:var(--gmid);}
+.tlrow[data-p="3"] .twk{border-right-color:var(--gold);color:var(--gold);}
+.tact{padding:.8rem 1.15rem;font-size:12.5px;color:var(--char);line-height:1.55;display:flex;align-items:center;gap:.5rem;}
+.dg .tact{color:var(--green);font-weight:600;}
+.dg-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:var(--white);font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.tlleg{margin-top:.75rem;padding:.7rem 1.1rem;background:rgba(42,110,53,.08);border:1px solid rgba(42,110,53,.18);border-radius:2px;font-size:11.5px;color:var(--green);line-height:1.6;}
+.mstrip{display:grid;grid-template-columns:repeat(12,1fr);margin-top:1.3rem;border-top:1px solid rgba(92,175,106,.15);padding-top:.6rem;}
+.mo{text-align:center;font-size:9px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:.22rem 0;position:relative;}
+.mo::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:4px;background:rgba(92,175,106,.2);}
+
+/* KPIs */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:2rem;background:var(--lgray);border-radius:2px;overflow:hidden;}
+.kcol{background:var(--white);display:flex;flex-direction:column;}
+.kch{padding:.9rem 1.3rem;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);}
+.k-aw .kch{background:var(--char);}.k-en .kch{background:var(--green);}
+.k-cv .kch{background:var(--gmid);}.k-ro .kch{background:var(--gold);}
+.ki{padding:1.05rem 1.3rem;border-bottom:1px solid var(--lgray);}
+.ki:last-of-type{border-bottom:none;flex:1;}
+.km{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:800;line-height:1;margin-bottom:.4rem;}
+.k-aw .km{color:var(--char);}.k-en .km{color:var(--green);}
+.k-cv .km{color:var(--gmid);}.k-ro .km{color:var(--gold);}
+.kd{font-size:11px;color:var(--muted);line-height:1.5;}
+.krat{padding:.85rem 1.3rem;font-size:10.5px;color:var(--muted);line-height:1.6;font-style:italic;background:#fafaf7;border-top:1px solid var(--lgray);}
+
+/* CLOSE */
+#close{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:100px;}
+.chl{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5.5vw,4.2rem);color:var(--white);line-height:1.05;margin-bottom:2.5rem;max-width:660px;}
+.chl em{color:var(--glight);font-style:normal;}
+.slist{max-width:720px;}
+.sitem{display:flex;align-items:flex-start;gap:1.3rem;padding:1rem 0;border-bottom:1px solid rgba(92,175,106,.13);}
+.sitem:last-child{border-bottom:none;}
+.snum{font-family:'Syne',sans-serif;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--white);background:var(--green);width:32px;height:32px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stxt{font-size:13px;color:var(--cream);line-height:1.6;padding-top:4px;}
+.cftr{margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(92,175,106,.18);font-size:10px;color:var(--muted);letter-spacing:.06em;line-height:1.7;}
+
+@media(max-width:900px){
+  .decisions-grid,.stats-4,.bgrid,.kgrid,.ig,.tlphase{grid-template-columns:1fr;}
+  .ag,.pl{grid-template-columns:1fr;}
+  .pt-hdr,.pt-r{grid-template-columns:1fr;}
+  .rg{grid-template-columns:1fr 1fr;}
+  nav{padding:0 1.2rem;}.nav-links{display:none;}
+  section{padding:90px 5vw 55px;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="nav-logo">Mova 1000 — IMC Plan &nbsp;·&nbsp; Dora</div>
+  <ul class="nav-links">
+    <li><a href="#rationale">Rationale</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#competitive">Competitive</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#positioning">Positioning</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#regional">Regional</a></li>
+    <li><a href="#influencer">Influencer</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="dark">
+  <div class="hbg"><div class="hc hc1"></div><div class="hc hc2"></div></div>
+  <div class="hero-label reveal">Integrated Marketing Plan · $600,000 USD</div>
+  <h1 class="hero-title reveal rd1"><em>The Weekend</em> Belongs to You.</h1>
+  <p class="hero-sub reveal rd2">Mova 1000 · Robotic Mower</p>
+  <div class="hero-divider reveal rd2"></div>
+  <div class="hero-meta reveal rd3">
+    <div>Markets <span>US · DE · FR · IT · ES</span></div>
+    <div>Budget <span>$600,000 USD</span></div>
+  </div>
+  <div class="timing-box reveal rd4">
+    <div class="tb-label">Timing Assumption</div>
+    <div class="tb-text">
+      <strong>Pre-launch: Feb 2026</strong> &nbsp;·&nbsp; <strong>Launch: Apr 2026</strong> (NA + DE + FR) &nbsp;·&nbsp; <strong>Phase 3: Aug 2026</strong> (IT + ES)<br>
+      Anchored to Northern Hemisphere mowing season peak (Apr–Jul). If launch timing shifts, budget phasing and seasonal messaging must follow.
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STRATEGIC RATIONALE -->
+<section id="rationale" class="light">
+  <div class="eyebrow reveal">Strategic Rationale</div>
+  <h2 class="reveal rd1">Three Choices That Shape Everything</h2>
+
+  <div class="decisions-grid reveal rd3">
+    <div class="dc dc-g">
+      <div class="d-num">Who We Target</div>
+      <div class="d-cl">We Chose:</div><div class="d-chose">Time-Reclaiming Homeowners</div>
+      <div class="d-nl">Not:</div><div class="d-not">Prosumers (Infrastructure Thinkers)</div>
+      <div class="d-wl">Why</div>
+      <div class="d-why">Prosumers require local API and offline control. Mova 1000 is cloud-dependent. Targeting them creates a promise we can't keep. Homeowners buy on emotional outcome, and that's exactly where our product truth is strongest.</div>
+
+    </div>
+    <div class="dc dc-o">
+      <div class="d-num">What We Promise</div>
+      <div class="d-cl">We Chose:</div><div class="d-chose">The cost of NOT having it: family time, noise, disruption</div>
+      <div class="d-nl">Not:</div><div class="d-not">Spec-led messaging (LiDAR, IPX6, slope %)</div>
+      <div class="d-wl">Why</div>
+      <div class="d-why">Buyers consistently frame this as getting something back, not gaining something new.  <div class="d-wl"></div>'I'm buying guaranteed weekend freedom.'  '€2,000 feels like buying back an entire year of calm.'</div>
+
+    </div>
+    <div class="dc dc-m">
+      <div class="d-num">Where We Compete</div>
+      <div class="d-cl">We Chose:</div><div class="d-chose">Setup ease + 60cm corridor + 40-min charge + price-value</div>
+      <div class="d-nl">Not:</div><div class="d-not">Edge finishing (12cm gap, same as rivals)</div>
+      <div class="d-wl">Why</div>
+      <div class="d-why">Mova 1000 independently verified to pass 60cm corridors where Segway 'pinballs'. <div class="d-wl"></div>40-min charge is class-leading. €1,199 vs €1,800 Husqvarna. Real, verifiable claims only.</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT TRUTH -->
+<section id="product" class="light">
+  <div class="eyebrow reveal">Product Truth</div>
+  <h2 class="reveal rd1">What the Product Actually Does.<br>What It Means for Marketing.</h2>
+  <p class="sub reveal rd2">Not a spec sheet. Each product fact maps directly to a user pain point, a competitive claim, or a market-specific message.</p>
+  <div class="reveal rd3">
+    <div class="pt-hdr">
+      <div class="pt-ch pch-f">Product Fact (verified)</div>
+      <div class="pt-ch pch-i">Marketing Implication</div>
+    </div>
+    <div class="pt-body">
+      <div class="pt-r">
+        <div class="pt-c f">Wire-free 3D LiDAR: no boundary wire, no RTK antenna required</div>
+        <div class="pt-c i">Setup message: "Open box, connect app, mow." No professional installation. Directly eliminates Husqvarna's biggest friction point.</div>
+      </div>
+      <div class="pt-r">
+        <div class="pt-c f">60cm narrow corridor navigation, independently verified</div>
+        <div class="pt-c i">Competitive claim: "Goes where Segway can't." Documented Segway 'pinball' failure is our proof point. Verifiable, not marketing copy.</div>
+      </div>
+      <div class="pt-r">
+        <div class="pt-c f">40-minute fast charge (to 90%): class-leading; rivals require 60+ min</div>
+        <div class="pt-c i">"Back to work in 40 minutes." Autonomy message: the machine manages itself, no long idle periods disrupting the mowing schedule.</div>
+      </div>
+      <div class="pt-r">
+        <div class="pt-c f">&lt;60dB operating noise: animal-friendly night-slow mode</div>
+        <div class="pt-c i">Run it overnight. Germany: wildlife safety = moral prerequisite (Klaus archetype). Spain/Italy: evening outdoor culture — zero disturbance.</div>
+      </div>
+      <div class="pt-r">
+        <div class="pt-c f">Red Dot Award 2025 · 3-year warranty · IPX6 weatherproof</div>
+        <div class="pt-c i">Trust signals for the anxiety checklist. Red Dot converts in IT + DE. Warranty = quality proxy for buyers who can't evaluate specs themselves.</div>
+      </div>
+    </div>
+    <div class="pt-lim">
+      <div class="pt-ll">Honest Limitation</div>
+      <div class="pt-lt">Edge finishing — ~12cm uncut perimeter gap. Shared by all competitors (Mammotion, Segway, Husqvarna). Only Worx offset blade reduces to ~5cm. So, we do not claim edge finishing. We frame target audience as buyers who prioritize autonomy over perfection.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE -->
+<section id="competitive" class="light">
+  <div class="eyebrow reveal">Competitive Landscape</div>
+  <h2 class="reveal rd1">Five Brands. One Gap None of Them Fill.</h2>
+  <table class="ctable reveal rd2">
+    <thead><tr><th>Brand</th><th>Price</th><th>Wire-Free</th><th>60cm Corridor</th><th>40-min Charge</th><th>Setup</th><th>Edge Gap</th></tr></thead>
+    <tbody>
+      <tr><td>Husqvarna 315X</td><td>~$1,950</td><td class="no">✗ Wire req'd</td><td class="warn">65%</td><td class="no">✗</td><td>Dealer install</td><td class="warn">~10cm</td></tr>
+      <tr><td>Segway Navimow i105</td><td>~$1,100</td><td class="yes">✓</td><td class="no">✗ Pinball</td><td class="no">✗</td><td>Complex</td><td class="warn">~10cm</td></tr>
+      <tr><td>Mammotion Luba 2</td><td>~$1,750</td><td class="yes">✓</td><td class="warn">55%</td><td class="no">✗</td><td>Half-day</td><td class="warn">8–12cm</td></tr>
+      <tr><td>Worx Vision Cloud</td><td>~$1,300</td><td class="yes">✓</td><td class="warn">42%</td><td class="no">✗</td><td>Moderate</td><td class="warn">~5cm</td></tr>
+      <tr class="mv"><td><strong>Mova 1000</strong></td><td><strong>~$1,300</strong></td><td class="yes">✓ LiDAR</td><td class="yes">✓ 60cm tested</td><td class="yes">✓ 40 min</td><td>App-guided</td><td class="warn">~12cm</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cwin reveal">
+    <div class="eyebrow">Our Real Competitive Window</div>
+    <ul style="list-style:none;padding:0;margin:.65rem 0 0;display:flex;flex-direction:column;gap:.55rem;">
+      <li style="display:flex;gap:.75rem;align-items:flex-start;"><span style="color:var(--mint);font-weight:700;flex-shrink:0;">01</span><span>Only mid-range wire-free mower independently verified to navigate 60cm corridors. Segway users call this the "pinballing" failure mode on their forums.</span></li>
+      <li style="display:flex;gap:.75rem;align-items:flex-start;"><span style="color:var(--mint);font-weight:700;flex-shrink:0;">02</span><span>40-minute fast charge is the best in class. Every competing model requires 60 minutes or more.</span></li>
+      <li style="display:flex;gap:.75rem;align-items:flex-start;"><span style="color:var(--mint);font-weight:700;flex-shrink:0;">03</span><span>At ~$1,300, it undercuts Husqvarna by over $600 and comes in below Dreame A1 Pro while sharing the same core tech.</span></li>
+      <li style="display:flex;gap:.75rem;align-items:flex-start;"><span style="color:var(--mint);font-weight:700;flex-shrink:0;">04</span><span>The 12cm edge gap is real. Every competitor has it too (except Worx). We target buyers who prioritize full autonomy over a perfectly edged finish.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="light">
+  <div class="eyebrow reveal">Market Opportunity</div>
+  <h2 class="reveal rd1">The Growth Is Real.<br>The Adoption Gap Is the Opportunity.</h2>
+  <div class="stats-4">
+    <div class="sc sc-g reveal rd1"><div class="sn">$2.4B</div><div class="sd">Global robotic mower market in 2025, growing at 15% CAGR toward $7.3B by 2033</div></div>
+    <div class="sc sc-m reveal rd2"><div class="sn">≈45%</div><div class="sd">Europe's share of global revenue. Germany alone accounts for 17% of the world market</div></div>
+    <div class="sc sc-o reveal rd3"><div class="sn">&lt;3%</div><div class="sd">Robot mower penetration in North America. First-mover opportunity is wide open.</div></div>
+    <div class="sc sc-gl reveal rd4"><div class="sn">19%</div><div class="sd">Wire-free segment CAGR, outpacing the broader market as buyers increasingly reject boundary wire systems</div></div>
+  </div>
+  <div class="inf-box reveal">
+    <div class="eyebrow">The Inflection Point — Why April 2026 Is the Entry Window</div>
+    <p class="inf-body">2025–2026 marks the industry's transition from boundary-wire to wire-free. <strong>First-time buyers arriving now expect wire-free as the baseline.</strong> The mowing season peaks April through July. Spain is the fastest-growing EU market at <strong>12% CAGR</strong>. France rivals ride-on mowers at <strong>87,000+ units/year</strong>. <strong>Father's Day (June, North America)</strong> is a natural conversion node: "Give Dad his weekends back." </strong></p>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience" class="dark2">
+  <div class="eyebrow reveal">Target Audience</div>
+  <h2 class="reveal rd1">Three Buyer Types.<br>One Clear Priority.</h2>
+  <p class="sub reveal rd2">Each buys for a completely different reason. Understanding that difference is what separates a targeted campaign from a generic one.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2rem;border-radius:2px;overflow:hidden;background:rgba(92,175,106,.15);" class="reveal rd3">
+    <div class="acard">
+      <div class="ahdr pri"><div class="atag">Primary Target</div></div>
+      <div class="abody">
+        <div class="aname">The Time-Reclaiming Homeowner</div>
+        <div class="aprof">Mark, 42, IT Manager, US — 1.2 acres<br>Elena, 48, Interior Designer, Spain — 1,500m²<br>Klaus, 55, Retired Engineer, Germany — 800m²</div>
+        <div class="atrl">Purchase Trigger</div>
+        <div class="atrig">A moment when lawn maintenance cost them something they valued more — family time, peace, wildlife welfare, the quiet enjoyment of home.</div>
+        <blockquote class="aq gq">"I'm not buying optimism — I'm buying guaranteed weekend freedom."<cite>— Mark, USA</cite></blockquote>
+        <div class="afit fs">STRONG FIT: wire-free, quiet (&lt;60dB), 40-min recharge, animal-friendly mode, 3-yr warranty as quality signal. Klaus's wildlife concern = our night-slow mode.</div>
+      </div>
+      <div style="background:rgba(201,151,58,.1);border-top:1px solid rgba(201,151,58,.2);padding:1rem 1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--goldl);">5 of 9</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:.25rem;line-height:1.5">target users fit this archetype (56%). The dominant buyer type across US, DE, and ES.</div>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="ahdr sec"><div class="atag">Secondary — Germany Commercial</div></div>
+      <div class="abody">
+        <div class="aname">The Operational Optimizer</div>
+        <div class="aprof">Herr Müller, Residential Property Manager, Munich — 10 buildings</div>
+        <div class="atrl">Purchase Trigger</div>
+        <div class="atrig">Labor cost volatility + noise complaints from tenants. Current landscaping service = OpEx friction every month.</div>
+        <blockquote class="aq mq">"Right now it feels like I'd be buying a problem, not a solution."<cite>— Herr Müller, Munich</cite></blockquote>
+        <div class="afit fp">PARTIAL FIT: addresses noise and cost. The key unlock is a RaaS or OpEx commercial model for Nebenkosten compliance. A secondary opportunity to develop.</div>
+      </div>
+      <div style="background:rgba(61,139,74,.1);border-top:1px solid rgba(61,139,74,.2);padding:1rem 1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--glight);">2 of 9</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:.25rem;line-height:1.5">target users represent this commercial profile (22%). Relevant in Germany; requires a different commercial model to convert.</div>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="ahdr exc"><div class="atag">Excluded — Honest Call</div></div>
+      <div class="abody">
+        <div class="aname">The Infrastructure Thinker (Prosumer)</div>
+        <div class="aprof">Jason, Sarah — Software Engineers, US<br>Lars — Electronics Engineer, NL/DE</div>
+        <div class="atrl">Purchase Trigger</div>
+        <div class="atrig">Treat lawn care as home automation infrastructure. Demand local API, offline control, zero cloud dependency.</div>
+        <blockquote class="aq rq">"If the mower requires a vendor cloud for basic functions… I'm out."<cite>— Sarah, USA</cite></blockquote>
+        <div class="afit fn">NOT A FIT: no local API — cloud-dependent. Will reject before price is considered. We do not market to them. Targeting them creates a promise we cannot keep.</div>
+      </div>
+      <div style="background:rgba(192,57,43,.08);border-top:1px solid rgba(192,57,43,.2);padding:1rem 1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#e57373;">2 of 9</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:.25rem;line-height:1.5">target users are this prosumer profile (22%). Highly vocal, but not a fit for Mova 1000 as currently configured.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section id="positioning" class="light">
+  <div class="eyebrow reveal">Positioning & Campaign Messaging</div>
+  <h2 class="reveal rd1">Lead With What's Lost. Not What's Gained.</h2>
+  <div class="pl">
+    <div class="reveal rd2">
+      <div class="ps"><p>For suburban homeowners tired of giving up their weekends to the lawn, Mova 1000 is the wire-free robotic mower that works while you live — quiet enough for overnight, smart enough for your whole garden, priced to make the switch obvious.</p></div>
+      <div class="eyebrow" style="margin-bottom:.45rem">Campaign Tagline</div>
+      <div class="tline">"The Weekend Belongs to You."</div>
+      <div class="talt">Alt: "Your Lawn Works While You Don't."</div>
+      <div class="eyebrow" style="margin-top:1.3rem;margin-bottom:.6rem">Message Funnel Rationale</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.65">The sequence moves from emotional recognition, to product proof, to trust signals, to financial justification.</p>
+    </div>
+    <div class="reveal rd3">
+      <div class="fpills">
+        <div class="fp fp-aw"><div class="fst">Awareness</div><div class="fh">The lawn is stealing your weekend.</div><div class="fb">Lead with emotional cost — the BBQ missed, kids' game left early. Make the status quo feel unacceptable.</div></div>
+        <div class="fp fp-co"><div class="fst">Consideration</div><div class="fh">Wire-free. 60cm corridors. 40-min charge.</div><div class="fb">Verified claims. Segway pinballs in corridors. Husqvarna needs a wire. We don't, on both counts.</div></div>
+        <div class="fp fp-re"><div class="fst">Reassurance</div><div class="fh">Quiet. Pet-safe. Award-winning.</div><div class="fb">&lt;60dB, animal-friendly night-slow mode, IPX6, Red Dot Award 2025, 3-year warranty. Resolved the anxiety.</div></div>
+        <div class="fp fp-cv"><div class="fst">Conversion</div><div class="fh">€1,199. Less than a year of lawn service.</div><div class="fb">Frame vs. landscaping cost (€80–150/visit EU, $80–150 US). The maths close the deal.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" class="light">
+  <div class="eyebrow reveal">Channel Mix & Budget</div>
+  <h2 class="reveal rd1">$600,000 — Reaching<br>the Right People at Every Stage</h2>
+  <div class="bbar reveal rd2">
+    <div class="bb1" style="flex:28"></div><div class="bb2" style="flex:25"></div>
+    <div class="bb3" style="flex:12"></div><div class="bb4" style="flex:15"></div>
+    <div class="bb5" style="flex:10"></div><div class="bb6" style="flex:10"></div>
+  </div>
+  <div class="bgrid">
+    <div class="bi bi1 reveal rd1"><div class="bn">Influencer &amp; Creator</div><div class="ba">$168K</div><div class="bp">28% of total</div><div class="br"><span style="font-weight:600;color:var(--green)">1.</span> Tier 1: 3–5 long-form YouTube reviews, embargo lifts on same day<br><span style="font-weight:600;color:var(--green)">2.</span> Tier 2: 20–30 mid-creator Reels / Shorts with discount codes<br><span style="font-weight:600;color:var(--green)">3.</span> Tier 3: community seeding via product loans only, no paid needed</div></div>
+    <div class="bi bi2 reveal rd2"><div class="bn">Paid Social & Video</div><div class="ba">$150K</div><div class="bp">25% of total</div><div class="br">Meta + YouTube pre-roll. A/B test: 'emotional cost' vs. spec-led creative. Retargeting pool/yard from video viewers.</div></div>
+    <div class="bi bi3 reveal rd3"><div class="bn">SEO & Content</div><div class="ba">$72K</div><div class="bp">12% of total</div><div class="br">'Mova 1000 vs Husqvarna', 'best robot mower no boundary wire'. Comparison pages in 5 languages. Targets consideration-stage search intent.</div></div>
+    <div class="bi bi4 reveal rd1"><div class="bn">Retail & Amazon</div><div class="ba">$90K</div><div class="bp">15% of total</div><div class="br">Amazon Sponsored Products + Brand Store. BAUHAUS/OBI/MediaMarkt DE (already listed). Home Depot/Amazon US. Father's Day promotion coordination.</div></div>
+    <div class="bi bi5 reveal rd2"><div class="bn">PR & Earned Media</div><div class="ba">$60K</div><div class="bp">10% of total</div><div class="br">Tech/garden press. Red Dot Award leverage in EU trade press. r/roboticmowers + RoboterForum.de via product loans — paid placement destroys credibility.</div></div>
+    <div class="bi bi6 reveal rd3"><div class="bn">Campaign Production</div><div class="ba">$60K</div><div class="bp">10% of total</div><div class="br">Hero video (30s + 15s, 5-market localization). Lead Gen landing page + $1 pre-order setup. Creative A/B variants across all markets.</div></div>
+  </div>
+  <div class="btotal reveal">Total: $600,000</div>
+</section>
+
+<!-- REGIONAL -->
+<section id="regional" class="dark2">
+  <div class="eyebrow reveal">Regional Activation</div>
+  <h2 class="reveal rd1">Same Product.<br>Entirely Different Decision Logic by Market.</h2>
+  <div class="rg reveal rd2">
+    <div class="rc r-na"><div class="rhdr"><div class="rflag">🇺🇸🇨🇦</div><div class="rname">North America</div><div class="rbdg">$240K · 40%</div></div><div class="rbody"><div class="rmsg">"Stop mowing. Start living." + Father's Day: 'Give Dad his weekends back.</div><div class="rch">Amazon Ads + Sponsored · YouTube creators (lawn/smarthome) · Instagram Reels · Lead Gen</div><div class="rnote">Large lots (0.25–2 acres) = sweet spot. &lt;3% penetration = first-mover. DTC + self-install expected. Father's Day (June) = natural conversion node.</div></div></div>
+    <div class="rc r-de"><div class="rhdr"><div class="rflag">🇩🇪</div><div class="rname">Germany</div><div class="rbdg">$90K · 15%</div></div><div class="rbody"><div class="rmsg">"Präzision. Stille. Verantwortung." Red Dot Award front and center.</div><div class="rch">MediaMarkt digital + shelf · YouTube DE tech · RoboterForum.de · press</div><div class="rnote">17% of global market. Already listed in BAUHAUS/OBI/MediaMarkt. Nebenkosten barrier → RaaS flagged as 2027 commercial play.</div></div></div>
+    <div class="rc r-fr"><div class="rhdr"><div class="rflag">🇫🇷</div><div class="rname">France</div><div class="rbdg">$120K · 20%</div></div><div class="rbody"><div class="rmsg">"Votre pelouse travaille. Vous, non." Zero tech jargon.</div><div class="rch">Meta FR · YouTube FR garden · Darty/Boulanger · garden press</div><div class="rnote">Market past early-adopter phase (87K units/yr). Benoît profile: outcome-motivated, frustration = complexity. Highest EU budget.</div></div></div>
+    <div class="rc r-it"><div class="rhdr"><div class="rflag">🇮🇹</div><div class="rname">Italy</div><div class="rbdg">$75K · 12.5%</div></div><div class="rbody"><div class="rmsg">"Il tuo prato, automaticamente perfetto." Design + Red Dot.</div><div class="rch">Leroy Merlin · Instagram lifestyle · garden/design press</div><div class="rnote">Design aesthetics matter. Red Dot is the strongest conversion signal here. Phase 3 activation (August).</div></div></div>
+    <div class="rc r-es"><div class="rhdr"><div class="rflag">🇪🇸</div><div class="rname">Spain</div><div class="rbdg">$75K · 12.5%</div></div><div class="rbody"><div class="rmsg">"Tu jardín, sin esfuerzo." Quiet nighttime is culturally central.</div><div class="rch">Amazon ES · YouTube ES gardening · home improvement blogs</div><div class="rnote">Fastest-growing EU market at 12% CAGR. Need aesthetic and emotional appeal. Phase 3 activation (August).</div></div></div>
+  </div>
+</section>
+
+<!-- INFLUENCER -->
+<section id="influencer" class="dark">
+  <div class="eyebrow reveal">Influencer Strategy</div>
+  <h2 class="reveal rd1">Relevant Audiences Over Reach.<br>Trust Over Traffic.</h2>
+  <div class="ig reveal rd2">
+    <div class="tc"><div class="thdr t1h"><div><div class="tlbl">Tier 1 — Hero Reviews</div><div class="tcnt">3–5 creators</div></div><div class="tamt">$60K</div></div><div class="tbody"><div class="tsl">Creator Profile</div><div class="ttxt">YouTube tech/smart home/garden. 100K–800K subs. Long-form research-backed reviewers. Not lifestyle mega-influencers.</div><div class="tsl">Deliverable</div><div class="ttxt">15–25 min full review: unbox, setup, real garden test, honest verdict. Corridor test + charge time on camera. All Tier 1 embargo lifts on same day.</div></div><div class="tkpi k1">KPI: 4M+ combined views</div></div>
+    <div class="tc"><div class="thdr t2h"><div><div class="tlbl">Tier 2 — Mid Creators</div><div class="tcnt">20–30 creators</div></div><div class="tamt">$78K</div></div><div class="tbody"><div class="tsl">Creator Profile</div><div class="ttxt">YouTube/Instagram: lawn care, DIY home, suburban life. 15K–150K followers. Geo-mix: EN (US/CA), DE, FR, ES, IT. Hyper-relevant audiences.</div><div class="tsl">Deliverable</div><div class="ttxt">60–90s Reels/Shorts. 'Week in my yard' honest integration. Discount code for conversion tracking. Authenticity &gt; production value.</div></div><div class="tkpi k2">KPI: 6M+ impressions · measurable discount code conversions · EU market coverage</div></div>
+    <div class="tc"><div class="thdr t3h"><div><div class="tlbl">Tier 3 — Community Seeding</div><div class="tcnt">Product loans only</div></div><div class="tamt">$30K</div></div><div class="tbody"><div class="tsl">Community Profile</div><div class="ttxt">r/roboticmowers, RoboterForum.de, Home Assistant forums, local homeowner Facebook groups. We send the product, they write what they actually think.</div><div class="tsl">Deliverable</div><div class="ttxt">Organic long-form posts, comparison threads, FAQ contributions. The most trusted content format in this category.</div></div><div class="tkpi k3">KPI: Forum thread traction · search-indexed reviews · trust signal for consideration-stage buyers</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="light">
+  <div class="eyebrow reveal">Campaign Timeline</div>
+  <h2 class="reveal rd1">4-Month Launch Window + Long-Tail<br>Built Around the Mowing Season</h2>
+  <p class="sub reveal rd2">Budget phasing: Pre-launch 15% / Launch Blitz 55% / Sustain 20% / Long-Tail 10%. Three review checkpoints built in, with clear criteria for adjusting spend before it's too late.</p>
+  <div class="reveal rd3">
+    <div class="tlphase">
+      <div class="tph tp0"><div class="tplbl">Pre-Launch</div><div class="tpname">Warm-Up</div><div class="tpmo">Feb – Mar 2026</div><div class="tpbdg">$90K · 15%</div></div>
+      <div class="tph tp1"><div class="tplbl">Launch</div><div class="tpname">Blitz</div><div class="tpmo">Apr – May 2026</div><div class="tpbdg">$330K · 55%</div></div>
+      <div class="tph tp2"><div class="tplbl">Sustain</div><div class="tpname">Harvest</div><div class="tpmo">Jun – Jul 2026</div><div class="tpbdg">$120K · 20%</div></div>
+      <div class="tph tp3"><div class="tplbl">Long-Tail</div><div class="tpname">Mature</div><div class="tpmo">Aug 2026+</div><div class="tpbdg">$60K · 10%</div></div>
+    </div>
+    <div class="tlbody">
+      <div class="tlrow e" data-p="0"><div class="twk">W1–2</div><div class="tact">Hero video shoot · Tier 1 creator briefing + product seeding · SEO pages live (EN/DE/FR) · Lead gen landing page + $1 pre-order launch</div></div>
+      <div class="tlrow o" data-p="0"><div class="twk">W3–4</div><div class="tact">Amazon Brand Store live (US/DE/FR) · BAUHAUS/MediaMarkt DE shelf confirmed · RoboterForum.de product loan sent · Tier 2 creator outreach begins</div></div>
+      <div class="tlrow dg" data-p="0"><div class="twk">W5–6</div><div class="tact"><span class="dg-badge">DG 1</span>Tier 1 filming window · Video localization (IT/ES) · A/B creatives finalized · Check: SEO indexed? Creator content ready? Amazon approved? If no → activate backup plan before W7.</div></div>
+      <div class="tlrow e" data-p="1"><div class="twk">W7–8</div><div class="tact">LAUNCH DAY: Tier 1 embargo lifts (all same day) · Paid social full launch NA + DE + FR · PR pitch to tech/garden media · Amazon Sponsored Products peak spend begins</div></div>
+      <div class="tlrow dg" data-p="1"><div class="twk">W9–10</div><div class="tact"><span class="dg-badge">DG 2</span>Red Dot PR in EU trade press · Tier 2 content wave begins · A/B winner scaled · Check: CTR ≥3%? Tier 1 views on track? If CTR &lt;2% → 100% switch to emotional-cost creative.</div></div>
+      <div class="tlrow dg" data-p="1"><div class="twk">W11–12</div><div class="tact"><span class="dg-badge">DG 3</span>Father's Day push NA ("Give Dad his weekends back") · Retargeting live (video viewers → product page) · DE scale-up if CTR strong · Check: 6-week sales ≥60% target? If &lt;40% → borrow $30K from long-tail to extend blitz 4 weeks.</div></div>
+      <div class="tlrow o" data-p="2"><div class="twk">W13–16</div><div class="tact">KOC mid-creator wave (IT + ES activation) · UGC real-user content amplification · SEO long-tail harvest · Amazon review maintenance · r/roboticmowers community second wave</div></div>
+      <div class="tlrow e" data-p="3"><div class="twk">W17–20+</div><div class="tact">IT/ES full activation · Prime Day / Black Friday node · Pre-winter EU push ("Set it up before spring") </div></div>
+    </div>
+
+  </div>
+  <div class="mstrip reveal">
+    <div class="mo">Feb</div><div class="mo">Mar</div><div class="mo">Apr</div><div class="mo">May</div>
+    <div class="mo">Jun</div><div class="mo">Jul</div><div class="mo">Aug</div><div class="mo">Sep</div>
+    <div class="mo">Oct</div><div class="mo">Nov</div><div class="mo">Dec</div><div class="mo">Jan</div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis" class="light">
+  <div class="eyebrow reveal">KPIs & Measurement</div>
+  <h2 class="reveal rd1">What We Measure.<br>Why Each Metric Was Chosen.</h2>
+  <div class="kgrid reveal rd2">
+    <div class="kcol k-aw"><div class="kch">Awareness</div>
+      <div class="ki"><div class="km">15M+</div><div class="kd">Total campaign impressions (paid + earned + organic)</div></div>
+      <div class="ki"><div class="km">8M+</div><div class="kd">Video views across YouTube + Meta + TikTok</div></div>
+      <div class="ki"><div class="km">3%+</div><div class="kd">Aided brand awareness lift in target demo (survey-tracked)</div></div>
+      <div class="krat">Brand awareness is the primary Year 1 job. We track lift, not just raw impressions, because absolute numbers mean nothing for a brand starting from zero.</div>
+    </div>
+    <div class="kcol k-en"><div class="kch">Engagement</div>
+      <div class="ki"><div class="km">4.5%+</div><div class="kd">Avg CTR paid social (vs. ~1.2% category baseline)</div></div>
+      <div class="ki"><div class="km">250K+</div><div class="kd">Website sessions attributable to campaign</div></div>
+      <div class="ki"><div class="km">3 min+</div><div class="kd">Avg session on product page, a signal of genuine purchase consideration</div></div>
+      <div class="krat">'Emotional cost' creative should significantly outperform spec-led ads. Tracked separately per market and creative variant.</div>
+    </div>
+    <div class="kcol k-cv"><div class="kch">Conversion</div>
+      <div class="ki"><div class="km">6,000+</div><div class="kd">Units sold in Year 1 across 5 markets (12 months post-launch)</div></div>
+      <div class="ki"><div class="km">2.5%</div><div class="kd">E-commerce conversion rate (Amazon + brand.com)</div></div>
+      <div class="ki"><div class="km">4.4★+</div><div class="kd">Amazon/retailer review average — product-promise proxy</div></div>
+      <div class="krat">Amazon review average is the most honest signal of campaign health. A low score means there's a gap between the promise we made and the product experience delivered.</div>
+    </div>
+    <div class="kcol k-ro"><div class="kch">ROI</div>
+      <div class="ki"><div class="km">$8M+</div><div class="kd">Target gross revenue Year 1 (blended MSRP ~€1,100)</div></div>
+      <div class="ki"><div class="km">13x+</div><div class="kd">Return on marketing spend (ROMS) — based on GMV; assumes 6,000+ units at blended ~$1,300 MSRP</div></div>
+      <div class="ki"><div class="km">#1–3</div><div class="kd">Search ranking: 'wire-free robot mower [market]' by Month 6</div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section id="close" class="dark">
+  <div class="eyebrow reveal">Next Steps</div>
+  <h1 class="chl reveal rd1">The Lawn Won't Wait.<br><em>Neither Should We.</em></h1>
+  <div class="slist">
+    <div class="sitem reveal rd1"><div class="snum">01</div><div class="stxt">Confirm April 2026 launch date to lock in production, creator, and retail coordination timelines</div></div>
+    <div class="sitem reveal rd2"><div class="snum">02</div><div class="stxt">Align on market priority: NA + DE + FR simultaneous launch vs. IT/ES Phase 3 in August. Budget phasing follows from this.</div></div>
+    <div class="sitem reveal rd3"><div class="snum">03</div><div class="stxt">Approve Tier 1 creator shortlist (3–5 per core market). Embargo lift coordination requires at least 8 weeks of lead time.</div></div>
+    <div class="sitem reveal rd4"><div class="snum">04</div><div class="stxt">Brief creative team on the hero video concept: 30s hero cut plus 15s versions, localized for all 5 markets.</div></div>
+    <div class="sitem reveal rd5"><div class="snum">05</div><div class="stxt">Launch Lead Gen page with $1 pre-order in Feb W1 to build a conversion pool before paid social goes live.</div></div>
+  </div>
+  <div class="cftr reveal">
+    Mova 1000 · Integrated Marketing Plan · $600K · NA + DE + FR + IT + ES · Launch: April 2026
+  </div>
+</section>
+
+<script>
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const s=document.documentElement.scrollTop,d=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(s/d*100)+'%';});
+const rev=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+rev.forEach(el=>obs.observe(el));
+function ts(id,btn){const el=document.getElementById(id);el.classList.toggle('open');btn.textContent=el.classList.contains('open')?'Hide Source':'Research Source';}
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
+const nobs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){nls.forEach(a=>a.classList.remove('active'));const a=document.querySelector(`.nav-links a[href="#${x.target.id}"]`);if(a)a.classList.add('active');}});},{threshold:.35});
+secs.forEach(s=>nobs.observe(s));
+window.addEventListener('load',()=>{document.querySelectorAll('#hero .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),180+i*140));});
+</script>
+</body>
+</html>
